@@ -1,0 +1,27 @@
+<mat-toolbar>
+    <button mat-icon-button class="example-icon" aria-label="Example icon-button with menu icon">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span>Films</span>
+    <a routerLink="/users" mat-button>Users</a>
+    <span class="spacer"></span>
+    @if (username()) {
+      <span>{{username()}}</span>
+      <button mat-button (click)="logout()">
+        <mat-icon>logout</mat-icon> Logout
+      </button>  
+    } @else {
+        <a routerLink="/register" mat-button>
+            <mat-icon>person_add</mat-icon>Register
+            </a>
+      <a routerLink="/login" mat-button>
+        <mat-icon>login</mat-icon> Login
+      </a>
+    }
+  </mat-toolbar>
+  
+
+
+
+
+

@@ -1,0 +1,26 @@
+<form (ngSubmit)="login()">
+  <mat-card class="example-card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Login</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-form-field>
+        <mat-label>User name</mat-label>
+        <input matInput [(ngModel)]="auth.name" name="username" minlength="3" #nameModel="ngModel">
+        <mat-hint>Your user name is used as login name</mat-hint>
+        <mat-error>Length should be at least 3 characters long. </mat-error>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Enter your password</mat-label>
+        <input matInput [type]="hide ? 'password' : 'text'" [(ngModel)]="auth.password" name="pass" />
+        <button type="button" mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+          [attr.aria-pressed]="hide">
+          <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+      </mat-form-field>
+    </mat-card-content>
+    <mat-card-actions>
+      <button type="submit" mat-button>Login</button>
+    </mat-card-actions>
+  </mat-card>
+</form>
